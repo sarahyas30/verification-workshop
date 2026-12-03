@@ -16,7 +16,11 @@ public class ZuneCheck {
     // TODO (2): the right year: days falls after all the days of the years before
     // `year`, and no later than the last day of `year`.
     public static void yearOfIsRight(int days) {
-        assert false;   // remove this line
+        CProver.assume(1 <= days && days <= MAX_DAYS);
+        int year = Zune.yearOf(days);
+        int before = daysBefore(year);
+        int daysInYear = Zune.isLeapYear(year) ? 366 : 365;
+        assert before < days && days <= before + daysInYear;
     }
 
     // The number of days from January 1, 1980 to the end of the year before `year`.
